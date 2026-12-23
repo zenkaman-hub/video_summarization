@@ -90,17 +90,7 @@ Trên TVSum, pipeline đã xuất thành công 3 video tóm tắt từ 3 video g
 
 ---
 
-## 6. Công việc đề xuất tiếp theo
-
-1. Mở rộng thực nghiệm đa cấu hình và chạy đối chứng `SimpleMLP` trên **SumMe** (`dataset=summe`).
-2. Thực hiện so sánh đối chứng `VASNet` và `SimpleMLP` với cùng `hidden_dim` và cùng `lr` để cô lập ảnh hưởng của kiến trúc.
-3. Chạy kiểm tra khả năng tái lập kết quả trên môi trường mới từ `config.yaml` và `seed=42` đã lưu.
-4. Bổ sung thêm video gốc vào `datasets/tvsum/videos/` (hoặc `datasets/summe/videos/`) nếu cần đánh giá trực quan trên nhiều video hơn.
-5. Mở rộng nhánh **VIDEO-TEXT** bằng cách hoàn thiện `src/features/text_encoder.py`, nạp `text_features` trong `src/data/dataset.py` và đăng ký mô hình đa phương thức qua `@register_model`.
-
----
-
-## 7. Chạy lại thí nghiệm đại diện
+## 6. Chạy lại thí nghiệm đại diện
 
 ```powershell
 python main.py dataset=tvsum model=baseline model.hidden_dim=256 train.lr=0.0005 train.epochs=40 evaluation.export_video=true seed=42
