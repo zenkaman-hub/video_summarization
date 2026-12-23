@@ -18,7 +18,7 @@ train:
 evaluation:
   budget: 0.15
   folds: 5
-  export_video: false
+  export_video: true
 
 output:
   root_dir: outputs

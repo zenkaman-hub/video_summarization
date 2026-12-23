@@ -64,10 +64,24 @@ python -m venv .venv
   pip install -r requirements.txt
   ```
 
-### 2.3. Chuẩn bị dữ liệu
-Đặt file đặc trưng trích xuất sẵn (GoogLeNet `pool5`) vào đúng đường dẫn:
-- TVSum: `datasets/tvsum/eccv16_dataset_tvsum_google_pool5.h5` (kèm `ydata-tvsum50-info.tsv` và video `.mp4` mẫu trong `datasets/tvsum/videos/` nếu muốn xuất video tóm tắt).
-- SumMe: `datasets/summe/eccv16_dataset_summe_google_pool5.h5`.
+### 2.3. Tải & chuẩn bị dữ liệu (`datasets/`)
+Vì các tệp dữ liệu `.h5` và `.mp4` có dung lượng lớn (vượt giới hạn 100 MB/tệp của GitHub), toàn bộ bộ dữ liệu chuẩn hóa được lưu trên Google Drive:
+
+- **Link Google Drive (`datasets/`):** [Tải bộ dữ liệu TVSum & SumMe](https://drive.google.com/drive/folders/1mEXReMUd9Smxoz5utSR2e_gOh04GawjM?usp=drive_link)
+
+**Cách 1 — Tải thủ công:**
+1. Mở link Google Drive ở trên và tải thư mục `datasets/` về máy.
+2. Đặt đúng vào thư mục gốc dự án sao cho khớp cấu trúc:
+   - `datasets/tvsum/eccv16_dataset_tvsum_google_pool5.h5`
+   - `datasets/tvsum/ydata-tvsum50-info.tsv`
+   - `datasets/tvsum/videos/*.mp4` *(3 video mẫu phục vụ xuất video tóm tắt)*
+   - `datasets/summe/eccv16_dataset_summe_google_pool5.h5`
+
+**Cách 2 — Tải nhanh bằng dòng lệnh (`gdown`, tiện cho máy local & Google Colab):**
+```powershell
+pip install gdown
+gdown --folder "https://drive.google.com/drive/folders/1mEXReMUd9Smxoz5utSR2e_gOh04GawjM" -O datasets
+```
 
 ---
 
@@ -105,6 +119,32 @@ python experiments/summarize_results.py
 ```
 Kết quả được xuất ra `outputs/summary_table.csv` và `outputs/summary_table.md`.
 
+### Chạy nhanh trên Google Colab (GPU T4)
+1. Tạo Notebook mới trên Google Colab → **Runtime → Change runtime type → T4 GPU**.
+2. Chạy lần lượt các lệnh sau trong ô code:
+```bash
+# 1. Clone dự án từ GitHub
+!git clone https://github.com/zenkaman-hub/video_summarization.git
+%cd /content/video_summarization
+
+# 2. Cài thêm Hydra & gdown (Colab đã có sẵn PyTorch GPU, NumPy, SciPy, h5py, OpenCV)
+!pip install -q hydra-core omegaconf gdown
+
+# 3. Tải bộ dữ liệu datasets/ từ Google Drive
+!gdown --folder "https://drive.google.com/drive/folders/1mEXReMUd9Smxoz5utSR2e_gOh04GawjM" -O datasets --continue
+
+# 4. Chạy thí nghiệm 5-fold CV + xuất video tóm tắt .mp4 & tổng hợp bảng
+!python main.py dataset=tvsum model=baseline train.epochs=40 evaluation.export_video=true seed=42
+!python experiments/summarize_results.py
+```
+3. *(Tùy chọn)* **Lưu kết quả vĩnh viễn vào Google Drive** (tránh mất khi tắt phiên Colab):
+```python
+from google.colab import drive
+drive.mount('/content/drive')
+!python main.py dataset=tvsum model=baseline train.epochs=40 evaluation.export_video=true seed=42 output.root_dir=/content/drive/MyDrive/VideoSumary_outputs
+!python experiments/summarize_results.py --output-root /content/drive/MyDrive/VideoSumary_outputs
+```
+
 ---
 
 ## 4. Kết quả thực nghiệm kiểm chứng (TVSum, 5-Fold CV, `seed=42`, RTX 2050)
@@ -122,6 +162,14 @@ Mỗi thư mục `outputs/<dataset>/<model>/run_xxx/` tự động lưu đủ 5 
 - `checkpoint.pth` — Trọng số mô hình của fold tốt nhất.
 - `log.txt` — Toàn bộ nhật ký chạy.
 - *(Tùy chọn)* `summaries/*.mp4` — Video tóm tắt cắt ghép theo thuật toán 0/1 Knapsack (15%).
+
+### Tải & xem kết quả thực nghiệm (`outputs/` & video tóm tắt `.mp4`)
+- **Link Google Drive (`outputs/`):** [Xem / Tải kết quả & video tóm tắt `.mp4`](https://drive.google.com/drive/folders/1UCY_HcSDLjZYPZ2cgELw0xlrtwAELDUp?usp=sharing)
+- Bạn có thể mở trực tiếp link Drive để xem các video tóm tắt `.mp4`, log chạy và bảng kết quả, hoặc tải toàn bộ về thư mục `outputs/` bằng dòng lệnh:
+  ```powershell
+  pip install gdown
+  gdown --folder "https://drive.google.com/drive/folders/1UCY_HcSDLjZYPZ2cgELw0xlrtwAELDUp" -O outputs
+  ```
 
 ---
 
@@ -158,3 +206,4 @@ Khung chương trình được thiết kế mô-đun hóa: để thêm mô hình
    ```powershell
    python main.py dataset=tvsum model=my_model seed=42
    ```
+Drive chug của dự án: https://drive.google.com/drive/folders/1gkC6bVA2Pzj6hWclJaq87SPlR8WAhgaV?usp=sharing
