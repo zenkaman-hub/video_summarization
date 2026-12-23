@@ -73,21 +73,13 @@ Trên TVSum, pipeline đã xuất thành công 3 video tóm tắt từ 3 video g
 
 ---
 
-## 5. Tài nguyên bàn giao & Lưu ý kỹ thuật
+## 5. Tài nguyên bàn giao 
 
-### 5.1. Vị trí tài nguyên
 - **Source code:** [GitHub Repository](https://github.com/zenkaman-hub/video_summarization)
 - **Hướng dẫn sử dụng:** [`README.md`](README.md)
 - **Dataset (`datasets/`):** [Google Drive — TVSum & SumMe](https://drive.google.com/drive/folders/1mEXReMUd9Smxoz5utSR2e_gOh04GawjM?usp=drive_link)
 - **Kết quả & video tóm tắt (`outputs/`):** [Google Drive — Outputs & MP4](https://drive.google.com/drive/folders/1UCY_HcSDLjZYPZ2cgELw0xlrtwAELDUp?usp=sharing)
 - **Google Drive chung của dự án:** [Thư mục dự án](https://drive.google.com/drive/folders/1gkC6bVA2Pzj6hWclJaq87SPlR8WAhgaV?usp=sharing)
-
-### 5.2. Lưu ý và giới hạn hiện tại
-- **Phạm vi dữ liệu đã chạy:** Đã chạy kiểm chứng trên cả **TVSum** (nhiều cấu hình `VASNet` và `SimpleMLP`) và **SumMe** (`VASNet` baseline).
-- **Xuất video `.mp4`:** Chỉ xuất cho các video có tệp gốc tương ứng trong `video_dir` (hiện có 3 video mẫu cho TVSum; SumMe chưa kèm video gốc nên chạy với `evaluation.export_video=false`).
-- **Quản lý tên cấu hình:** Khi chạy CLI dùng `model=baseline` (`configs/model/baseline.yaml`), kết quả lưu dưới tên mô hình `vasnet` (`outputs/<dataset>/vasnet/run_xxx/`).
-- **Cảnh báo hyperparameter:** Khi tăng đồng thời `hidden_dim=1024` và `lr=0.0005` trên `vasnet` (ví dụ `outputs/tvsum/vasnet/run_004`), mô hình có thể rơi vào trạng thái dự đoán hằng số (`Spearman=0.0000`, `Kendall=0.0000`); script `summarize_results.py` sẽ tự động cảnh báo trường hợp này.
-
 ---
 
 ## 6. Chạy lại thí nghiệm đại diện
