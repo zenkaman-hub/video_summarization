@@ -52,6 +52,7 @@ def save_run_artifacts(
 
     # 2. Lưu các chỉ số đánh giá (từng fold & trung bình) cùng thời gian, số tham số
     metrics_payload = {
+        "status": "SUCCESS",
         "run_dir": str(run_dir),
         "dataset": str(cfg.dataset.name),
         "dataset_version": str(cfg.dataset.get("version", "")),
@@ -65,15 +66,21 @@ def save_run_artifacts(
         "budget": float(cfg.evaluation.budget),
         "num_folds": int(cfg.evaluation.folds),
         "mean_f1": float(results["mean_f1"]),
+        "std_f1": float(results.get("std_f1", 0.0)),
         "mean_precision": float(results["mean_precision"]),
+        "std_precision": float(results.get("std_precision", 0.0)),
         "mean_recall": float(results["mean_recall"]),
+        "std_recall": float(results.get("std_recall", 0.0)),
         "mean_spearman": float(results["mean_spearman"]),
+        "std_spearman": float(results.get("std_spearman", 0.0)),
         "mean_kendall": float(results["mean_kendall"]),
+        "std_kendall": float(results.get("std_kendall", 0.0)),
         "total_train_time_sec": float(results["total_train_time_sec"]),
         "total_inference_time_sec": float(results["total_inference_time_sec"]),
         "avg_inference_time_ms_per_video": float(results["avg_inference_time_ms_per_video"]),
         "num_params": int(results["num_params"]),
         "best_fold": int(results["best_fold"]),
+        "best_fold_f1": float(results.get("best_fold_f1", results["mean_f1"])),
         "folds": results["folds"],
         "exported_videos": exported_videos or [],
     }
