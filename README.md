@@ -307,8 +307,8 @@ Bạn có thể chạy toàn bộ pipeline trên GPU T4 của Google Colab:
 
 ### 7.1. Ngữ cảnh thực nghiệm
 
-- **Phạm vi:** Một số kết quả thực nghiệm tiêu biểu đã kiểm chứng trên bộ dữ liệu **TVSum** (50 video, đặc trưng GoogLeNet 1024-D).
-- **Quy trình đánh giá:** **5-Fold Cross-Validation** cố định theo video (`seed=42`, ngân sách tóm tắt 15%, `eval_metric=avg`).
+- **Phạm vi:** Một số kết quả thực nghiệm tiêu biểu đã kiểm chứng trên **TVSum** (50 video, GoogLeNet 1024-D, `eval_metric=avg`) và **SumMe** (25 video, GoogLeNet 1024-D, `eval_metric=max`).
+- **Quy trình đánh giá:** **5-Fold Cross-Validation** cố định theo video (`seed=42`, ngân sách tóm tắt 15%).
 - **Phần cứng:** NVIDIA GeForce RTX 2050.
 
 ### 7.2. Bảng kết quả
@@ -318,6 +318,7 @@ Bạn có thể chạy toàn bộ pipeline trên GPU T4 của Google Colab:
 | `simple_mlp` | `tvsum` | `run_001` | **0.5870** | 0.3804 | 0.2643 | 256 | 5e-05 | 40 | 263,169 | 23.71 | 0.742 |
 | `vasnet` | `tvsum` | `run_001` | **0.5959** | 0.4608 | 0.3224 | 1024 | 5e-05 | 40 | 5,249,025 | 100.71 | 2.926 |
 | `vasnet` | `tvsum` | `run_002` | **0.6072** | 0.4660 | 0.3250 | 256 | 0.0005 | 40 | 1,313,793 | 44.91 | 1.376 |
+| `vasnet` | `summe` | `run_001` | **0.4656** | 0.0267 | 0.0200 | 1024 | 5e-05 | 40 | 5,249,025 | 40.60 | 1.944 |
 
 ### 7.3. Giải thích các chỉ số
 
