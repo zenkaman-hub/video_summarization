@@ -1,0 +1,9 @@
+name: tvsum
+version: eccv16_google_pool5
+feature_type: googlenet
+feature_dim: 1024
+h5_path: datasets/tvsum/eccv16_dataset_tvsum_google_pool5.h5
+info_path: datasets/tvsum/ydata-tvsum50-info.tsv
+video_dir: datasets/tvsum/videos
+splits_path: datasets/tvsum/splits.json
+eval_metric: avg

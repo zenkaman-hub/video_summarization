@@ -1,0 +1,4 @@
+Model,Dataset,Run,F1,Spearman,Kendall,Hidden_Dim,LR,Epochs,Seed,Params,Train_Sec,Infer_Ms
+simple_mlp,tvsum,run_001,0.587,0.3804,0.2643,256,5e-05,40,42,263169,23.71,0.742
+vasnet,tvsum,run_001,0.5959,0.4608,0.3224,1024,5e-05,40,42,5249025,100.71,2.926
+vasnet,tvsum,run_002,0.6072,0.466,0.325,256,0.0005,40,42,1313793,44.91,1.376

@@ -1,0 +1,9 @@
+name: summe
+version: eccv16_google_pool5
+feature_type: googlenet
+feature_dim: 1024
+h5_path: datasets/summe/eccv16_dataset_summe_google_pool5.h5
+info_path: null
+video_dir: datasets/summe/videos
+splits_path: datasets/summe/splits.json
+eval_metric: max

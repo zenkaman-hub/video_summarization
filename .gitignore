@@ -1,0 +1,28 @@
+# Môi trường & Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Dữ liệu nặng (giữ lại thư mục nhờ .gitkeep)
+datasets/*
+!datasets/.gitkeep
+!datasets/summe/.gitkeep
+!datasets/tvsum/.gitkeep
+*.h5
+*.mp4
+*.avi
+*.mat
+
+# Kết quả chạy thí nghiệm nặng
+outputs/*
+!outputs/.gitkeep
+!outputs/summary_table.csv
+!outputs/summary_table.md
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.log

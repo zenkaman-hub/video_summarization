@@ -1,0 +1,34 @@
+defaults:
+  - dataset: tvsum
+  - model: baseline
+  - override hydra/job_logging: disabled
+  - _self_
+
+modality: video
+device: auto  # auto | cuda | cpu
+seed: 42
+
+train:
+  lr: 0.00005
+  weight_decay: 0.00001
+  epochs: 300
+  batch_size: 1
+  optimizer: adam
+
+evaluation:
+  budget: 0.15
+  folds: 5
+  export_video: false
+
+output:
+  root_dir: outputs
+
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .
+  sweep:
+    dir: .
+    subdir: .
